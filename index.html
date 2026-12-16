@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 header{background:#000;color:#fff;border-bottom:3px solid var(--red)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 22px;max-width:1180px;margin:0 auto}
 .logo{line-height:.85;padding:2px 0;display:flex;flex-direction:column}
-.logo .car{display:block;width:138px;height:auto;margin:0 0 -7px 16px}
+.logo .car{display:block;width:152px;height:auto;margin:0 0 -4px 14px}
 .logo .name{font-family:'Great Vibes',cursive;font-size:38px;color:var(--yellow);font-weight:400;white-space:nowrap;display:flex;align-items:baseline;gap:.16em}
 .logo .the{font-size:.52em;color:var(--yellow)}
 .logo .city{font-size:9px;letter-spacing:4.5px;color:var(--yellow);text-align:right;margin-top:3px}
@@ -230,7 +230,7 @@ h2.sec{font-size:clamp(30px,4.4vw,44px);font-style:italic;font-weight:800;text-t
 .warranty-rule{width:58px;height:2px;background:linear-gradient(90deg,transparent,#a30d1c,transparent)}
 .warranty-seal p.warranty-lede{font-size:16px;line-height:1.72;font-weight:500;color:rgba(17,17,17,.78);max-width:330px}
 .warranty-logo{align-items:center;margin-top:4px}
-.warranty-logo .car{width:176px;margin:0 0 -8px}
+.warranty-logo .car{width:204px;margin:0 0 -4px}
 .warranty-logo .name{color:#7a0813;font-size:46px}
 .warranty-logo .the{color:#7a0813}
 .warranty-logo .city{color:#7a0813;text-align:center;text-indent:4.5px}
@@ -312,6 +312,7 @@ h2.sec{font-size:clamp(30px,4.4vw,44px);font-style:italic;font-weight:800;text-t
 .map-info{background:#0a0a0a;color:#fff;padding:34px 30px;border-top:6px solid var(--red)}
 .map-info.map-selected{outline:4px solid var(--red);outline-offset:-4px}
 .map-logo{font-family:'Great Vibes',cursive;font-size:46px;color:var(--yellow);line-height:1}
+.map-logo .car{display:block;width:154px;height:auto;margin:0 0 -2px 12px}
 .map-addr{font-size:17px;line-height:1.55;margin:18px 0}
 .map-hours{list-style:none;margin:0 0 18px;display:grid;gap:10px}
 .map-hours li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:10px;font-size:15.5px}
@@ -333,7 +334,10 @@ footer h3{font-style:italic;text-transform:uppercase;font-size:21px;text-align:c
 footer li{list-style:none;margin-bottom:17px;font-size:15.5px;display:flex;gap:11px;align-items:flex-start;line-height:1.4}
 footer li .ic{color:var(--red-bright);flex:none}
 footer a:hover{color:var(--yellow)}
-.foot-bottom{text-align:center;color:#bbb;font-size:13.5px;margin-top:48px;line-height:1.6}
+.foot-logo{align-items:center;margin-top:52px}
+.foot-logo .car{width:168px;margin:0 0 -4px}
+.foot-logo .city{text-align:center;text-indent:4.5px}
+.foot-bottom{text-align:center;color:#bbb;font-size:13.5px;margin-top:18px;line-height:1.6}
 /* lightbox + mobile bar */
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;place-items:center;padding:22px}
 .lightbox.on{display:grid}
@@ -395,10 +399,10 @@ footer a:hover{color:var(--yellow)}
  .mobile-bar a:first-child{background:var(--yellow);color:#111}
  .mobile-bar a:last-child{background:linear-gradient(180deg,#f23333,#b80d1e)}
  .logo .name{font-size:25px}
- .logo .car{width:92px;margin-left:10px}
+ .logo .car{width:104px;margin-left:8px}
  .logo .city{letter-spacing:3.4px}
  .warranty-logo .name{font-size:40px}
- .warranty-logo .car{width:152px;margin-left:0}
+ .warranty-logo .car{width:176px;margin-left:0}
  .warranty-logo .city{letter-spacing:4px}
  input,select,textarea{scroll-margin-bottom:96px}
  .rev-card{padding:26px 20px}
@@ -483,10 +487,8 @@ footer a:hover{color:var(--yellow)}
   <header>
     <div class="header-in">
       <a class="logo" href="#top" aria-label="The Tint Place San Bernardino">
-        <svg class="car" viewBox="0 0 220 52" fill="none" stroke="#e8232a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M7 42 C15 35 32 32 54 30 C76 28 86 26 96 17 C105 9 118 6 133 6 L147 6 C161 7 169 15 177 25 C193 27 207 30 213 35 C216 38 215 42 209 42 L197 42 A15 11 0 0 0 167 42 L65 42 A15 11 0 0 0 35 42 L13 42 C8 42 5 44 7 42 Z"/>
-          <path d="M102 24 C110 14 120 11 132 11 L145 11 C155 12 161 17 167 24"/>
-          <path d="M137 11 L137 24"/>
+        <svg class="car" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+          <path fill="#e8232a" fill-rule="evenodd" d="M6 47 C18 40 46 36 80 34 L104 33 C112 21 122 13 137 12 L157 12 C170 13 179 23 189 33 C205 35 221 40 233 49 L222 51 L208 51 A17 13 0 0 0 174 51 L86 51 A17 13 0 0 0 52 51 L14 51 C8 51 4 50 6 47 Z M117 31 C123 21 130 17 139 17 L154 17 C163 18 169 24 176 31 Z"/>
         </svg>
         <div class="name"><span class="the">The</span><span>Tint Place</span></div>
         <div class="city">SAN BERNARDINO</div>
@@ -835,10 +837,8 @@ footer a:hover{color:var(--yellow)}
         <div class="warranty-rule" aria-hidden="true"></div>
         <p class="warranty-lede">Quality film, installed right, and covered against the failures that ruin cheap tint.</p>
         <div class="logo warranty-logo" role="img" aria-label="The Tint Place San Bernardino">
-          <svg class="car" viewBox="0 0 220 52" fill="none" stroke="#c8102e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M7 42 C15 35 32 32 54 30 C76 28 86 26 96 17 C105 9 118 6 133 6 L147 6 C161 7 169 15 177 25 C193 27 207 30 213 35 C216 38 215 42 209 42 L197 42 A15 11 0 0 0 167 42 L65 42 A15 11 0 0 0 35 42 L13 42 C8 42 5 44 7 42 Z"/>
-            <path d="M102 24 C110 14 120 11 132 11 L145 11 C155 12 161 17 167 24"/>
-            <path d="M137 11 L137 24"/>
+          <svg class="car" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+            <path fill="#c8102e" fill-rule="evenodd" d="M6 47 C18 40 46 36 80 34 L104 33 C112 21 122 13 137 12 L157 12 C170 13 179 23 189 33 C205 35 221 40 233 49 L222 51 L208 51 A17 13 0 0 0 174 51 L86 51 A17 13 0 0 0 52 51 L14 51 C8 51 4 50 6 47 Z M117 31 C123 21 130 17 139 17 L154 17 C163 18 169 24 176 31 Z"/>
           </svg>
           <div class="name" aria-hidden="true"><span class="the">The</span><span>Tint Place</span></div>
           <div class="city" aria-hidden="true">SAN BERNARDINO</div>
@@ -1037,7 +1037,12 @@ footer a:hover{color:var(--yellow)}
     <p class="map-sub">Stop by the shop for a free quote &mdash; most tint jobs are done the same day.</p>
     <div class="map-grid">
       <div class="map-info" id="mapInfo">
-        <div class="map-logo">Tint Place</div>
+        <div class="map-logo" role="img" aria-label="The Tint Place San Bernardino">
+          <svg class="car" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+            <path fill="#e8232a" fill-rule="evenodd" d="M6 47 C18 40 46 36 80 34 L104 33 C112 21 122 13 137 12 L157 12 C170 13 179 23 189 33 C205 35 221 40 233 49 L222 51 L208 51 A17 13 0 0 0 174 51 L86 51 A17 13 0 0 0 52 51 L14 51 C8 51 4 50 6 47 Z M117 31 C123 21 130 17 139 17 L154 17 C163 18 169 24 176 31 Z"/>
+          </svg>
+          <span aria-hidden="true">Tint Place</span>
+        </div>
         <p class="map-addr"><a href="https://www.google.com/maps/place/The+Tint+Place/@34.0837157,-117.2907446,17z/data=!3m1!4b1!4m6!3m5!1s0x80c34f1a5d5f9f13:0xf3e46684048446ea!8m2!3d34.0837157!4d-117.2881697!16s%2Fg%2F11q4hsfnd6" target="_blank" rel="noopener">📍 205 W Benedict St Ste 16<br>San Bernardino, CA 92408</a></p>
         <ul class="map-hours">
           <li><span>Monday &ndash; Saturday</span><b>8:30 AM &ndash; 6:00 PM</b></li>
@@ -1736,6 +1741,13 @@ footer a:hover{color:var(--yellow)}
           <li><span class="ic">🕐</span>Sunday: 8:30 AM - 2:00 PM</li>
         </ul>
       </div>
+    </div>
+    <div class="logo foot-logo" role="img" aria-label="The Tint Place San Bernardino">
+      <svg class="car" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+        <path fill="#e8232a" fill-rule="evenodd" d="M6 47 C18 40 46 36 80 34 L104 33 C112 21 122 13 137 12 L157 12 C170 13 179 23 189 33 C205 35 221 40 233 49 L222 51 L208 51 A17 13 0 0 0 174 51 L86 51 A17 13 0 0 0 52 51 L14 51 C8 51 4 50 6 47 Z M117 31 C123 21 130 17 139 17 L154 17 C163 18 169 24 176 31 Z"/>
+      </svg>
+      <div class="name" aria-hidden="true"><span class="the">The</span><span>Tint Place</span></div>
+      <div class="city" aria-hidden="true">SAN BERNARDINO</div>
     </div>
     <p class="foot-bottom">The Tint Place &mdash; Window Tinting in San Bernardino, CA<br>Call <a href="tel:+19094858778" style="color:var(--yellow);font-weight:700">(909) 485-8778</a> for your free quote today.</p>
   </div>
