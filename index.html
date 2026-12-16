@@ -82,6 +82,16 @@ h1 .o{color:var(--yellow)}
 .heat-side{display:grid;gap:24px}
 .heat-video{overflow:hidden;border:1px solid rgba(255,210,31,.42);border-radius:18px;background:#0a0a0a;box-shadow:0 28px 60px rgba(0,0,0,.42),0 4px 18px rgba(0,0,0,.28)}
 .heat-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+/* youtube facade: thumbnail + play button, player loads only on tap */
+.yt-facade{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden;font:inherit}
+.yt-facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt-facade:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 32%,transparent 62%,rgba(0,0,0,.42))}
+.yt-play{position:absolute;left:50%;top:50%;z-index:2;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:linear-gradient(180deg,#f23333,#a30d1c);box-shadow:0 0 0 3px rgba(255,210,31,.9),0 14px 34px rgba(0,0,0,.5);transition:transform .18s ease,box-shadow .18s ease}
+.yt-play:before{content:"";position:absolute;left:50%;top:50%;margin:-13px 0 0 -9px;border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff}
+.yt-facade:hover .yt-play,.yt-facade:focus-visible .yt-play{transform:scale(1.08);box-shadow:0 0 0 4px var(--yellow),0 16px 38px rgba(0,0,0,.55)}
+.yt-facade:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+@media(max-width:600px){.yt-play{width:58px;height:58px;margin:-29px 0 0 -29px}}
+@media(prefers-reduced-motion:reduce){.yt-play{transition:none}.yt-facade:hover .yt-play,.yt-facade:focus-visible .yt-play{transform:none}}
 .heat-cap{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:19px 22px 21px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 9px)}
 .heat-cap h3{font-size:18px;font-style:italic;text-transform:uppercase;line-height:1.25}
 .heat-cap h3 span{color:var(--yellow)}
@@ -567,7 +577,7 @@ footer a:hover{color:var(--yellow)}
     <div class="heat-grid">
       <div>
         <figure class="heat-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/QiWH27DNzD4" title="Rayno Phantom II infrared heat rejection demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <button type="button" class="yt-facade" data-yt-id="QiWH27DNzD4" data-yt-title="Rayno Phantom II infrared heat rejection demo video" aria-label="Play video: Rayno Phantom II infrared heat rejection demo video"><img src="https://i.ytimg.com/vi/QiWH27DNzD4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
           <figcaption class="heat-cap">
             <div>
               <h3>Phantom II <span>&mdash; Top of the Line</span></h3>
@@ -587,7 +597,7 @@ footer a:hover{color:var(--yellow)}
 
       <div class="heat-side">
         <figure class="heat-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/HkVahvmCZAU" title="Rayno MonoCarbon BTU heat performance test video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <button type="button" class="yt-facade" data-yt-id="HkVahvmCZAU" data-yt-title="Rayno MonoCarbon BTU heat performance test video" aria-label="Play video: Rayno MonoCarbon BTU heat performance test video"><img src="https://i.ytimg.com/vi/HkVahvmCZAU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
           <figcaption class="heat-cap">
             <div>
               <h3>MonoCarbon <span>&mdash; BTU Test</span></h3>
@@ -597,7 +607,7 @@ footer a:hover{color:var(--yellow)}
           </figcaption>
         </figure>
         <figure class="heat-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/i-oYa_5FRRk" title="Rayno BTU heat rejection test video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <button type="button" class="yt-facade" data-yt-id="i-oYa_5FRRk" data-yt-title="Rayno BTU heat rejection test video" aria-label="Play video: Rayno BTU heat rejection test video"><img src="https://i.ytimg.com/vi/i-oYa_5FRRk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
           <figcaption class="heat-cap">
             <div>
               <h3>Rayno <span>BTU Heat Test</span></h3>
@@ -1090,7 +1100,7 @@ footer a:hover{color:var(--yellow)}
       <h2 class="sec">Watch It <span class="o">Perform</span></h2>
       <p class="cs-sub">See Crystal Shield&rsquo;s hydrophobic, water-repelling performance in Rayno&rsquo;s demo video.</p>
       <div class="cs-video-wrap">
-        <iframe src="https://www.youtube-nocookie.com/embed/nVRajspDa9I" title="Rayno Crystal Shield performance demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <button type="button" class="yt-facade" data-yt-id="nVRajspDa9I" data-yt-title="Rayno Crystal Shield performance demo video" aria-label="Play video: Rayno Crystal Shield performance demo video"><img src="https://i.ytimg.com/vi/nVRajspDa9I/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
       </div>
       <p class="cs-video-cap">Video: Rayno Crystal Shield demo, via Rayno Film on YouTube.</p>
     </div>
@@ -1252,7 +1262,7 @@ footer a:hover{color:var(--yellow)}
       <h2 class="sec">Watch The <span class="o">IR Performance</span></h2>
       <p class="cs-sub">See Phantom II&rsquo;s infrared heat-blocking performance in Rayno&rsquo;s demo video.</p>
       <div class="cs-video-wrap">
-        <iframe src="https://www.youtube-nocookie.com/embed/QiWH27DNzD4" title="Rayno Phantom II infrared performance demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <button type="button" class="yt-facade" data-yt-id="QiWH27DNzD4" data-yt-title="Rayno Phantom II infrared performance demo video" aria-label="Play video: Rayno Phantom II infrared performance demo video"><img src="https://i.ytimg.com/vi/QiWH27DNzD4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
       </div>
       <p class="cs-video-cap">Video: Phantom II performance demo, via Rayno Film on YouTube.</p>
     </div>
@@ -1411,7 +1421,7 @@ footer a:hover{color:var(--yellow)}
       <h2 class="sec">Watch The <span class="o">BTU Performance Test</span></h2>
       <p class="cs-sub">Rayno put MonoCarbon 20% on a BTU meter to measure how much solar energy it stops. Watch the numbers drop.</p>
       <div class="cs-video-wrap">
-        <iframe src="https://www.youtube-nocookie.com/embed/HkVahvmCZAU" title="Rayno MonoCarbon performance test video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <button type="button" class="yt-facade" data-yt-id="HkVahvmCZAU" data-yt-title="Rayno MonoCarbon performance test video" aria-label="Play video: Rayno MonoCarbon performance test video"><img src="https://i.ytimg.com/vi/HkVahvmCZAU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
       </div>
       <p class="cs-video-cap">Video: MonoCarbon Performance Test, via Rayno Window Film on YouTube.</p>
     </div>
@@ -1569,7 +1579,7 @@ footer a:hover{color:var(--yellow)}
       <h2 class="sec">Watch The <span class="o">Heat Test</span></h2>
       <p class="cs-sub">See how Rayno film stops solar heat at the glass in Rayno&rsquo;s BTU meter test &mdash; the same heat Platinum Air 7090 is built to reject.</p>
       <div class="cs-video-wrap">
-        <iframe src="https://www.youtube-nocookie.com/embed/i-oYa_5FRRk" title="Rayno BTU heat rejection test video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <button type="button" class="yt-facade" data-yt-id="i-oYa_5FRRk" data-yt-title="Rayno BTU heat rejection test video" aria-label="Play video: Rayno BTU heat rejection test video"><img src="https://i.ytimg.com/vi/i-oYa_5FRRk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></button>
       </div>
       <p class="cs-video-cap">Video: Rayno BTU Test, via Rayno Window Film on YouTube.</p>
     </div>
@@ -1928,6 +1938,28 @@ footer a:hover{color:var(--yellow)}
     a.addEventListener('click',function(){$('qPackage').value=a.getAttribute('data-quote-package')});
   });
   if(productPages[location.hash])route();
+  /* YouTube facade: the player iframe loads only when a visitor taps play */
+  var ytWarmed=false;
+  function warmYouTube(){
+    if(ytWarmed)return; ytWarmed=true;
+    ['https://www.youtube-nocookie.com','https://www.google.com'].forEach(function(href){
+      var l=document.createElement('link'); l.rel='preconnect'; l.href=href; document.head.appendChild(l);
+    });
+  }
+  document.querySelectorAll('.yt-facade').forEach(function(btn){
+    btn.addEventListener('pointerover',warmYouTube,{once:true});
+    btn.addEventListener('focus',warmYouTube,{once:true});
+    btn.addEventListener('click',function(){
+      var iframe=document.createElement('iframe');
+      iframe.src='https://www.youtube-nocookie.com/embed/'+btn.getAttribute('data-yt-id')+'?autoplay=1&rel=0';
+      iframe.title=btn.getAttribute('data-yt-title')||'YouTube video player';
+      iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen=true;
+      iframe.referrerPolicy='strict-origin-when-cross-origin';
+      btn.replaceWith(iframe);
+      iframe.focus({preventScroll:true});
+    });
+  });
 })();
 </script>
 </body>
