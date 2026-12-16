@@ -336,6 +336,14 @@ footer a:hover{color:var(--yellow)}
 .lightbox img{max-height:86vh;max-width:100%;border:3px solid var(--yellow)}
 .lightbox button{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--yellow);color:#111;font-size:22px;font-weight:800;cursor:pointer}
 .mobile-bar{display:none}
+/* floating back-to-top arrow: sits above the mobile call bar, below the lightbox */
+.to-top{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;width:54px;height:54px;border-radius:50%;border:3px solid var(--yellow);background:linear-gradient(180deg,#f23333,#a30d1c);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.to-top svg{width:24px;height:24px;display:block}
+.to-top.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.to-top:hover{filter:brightness(1.1)}
+.to-top:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(max-width:900px){.to-top{right:16px;width:50px;height:50px;bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(prefers-reduced-motion:reduce){.to-top{transition:none;transform:none}}
 @media(max-width:900px){
  .hero-video{object-position:center}
  .hero:after{background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.34) 45%,rgba(0,0,0,.55) 100%)}
@@ -1722,6 +1730,10 @@ footer a:hover{color:var(--yellow)}
   <a href="#quote">Get A Quote</a>
 </div>
 
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged photo">
   <button id="lbClose" aria-label="Close">✕</button>
   <img id="lbImg" src="__DUP6__" alt="Enlarged tint job photo from The Tint Place">
@@ -2017,6 +2029,35 @@ footer a:hover{color:var(--yellow)}
       iframe.focus({preventScroll:true});
     });
   });
+  /* Back-to-top arrow: appears after about a screen of scrolling, stays out
+     of the way while the quote form is on screen, and scrolls to the top of
+     whichever view is open (home or a product page) without changing views. */
+  var toTop=$('toTop'),quoteEl=$('quote'),quoteVisible=false,toTopTicking=false;
+  function updateToTop(){
+    toTopTicking=false;
+    var threshold=Math.max(600,window.innerHeight*0.85);
+    toTop.classList.toggle('on',window.scrollY>threshold&&!quoteVisible);
+  }
+  function queueToTop(){
+    if(toTopTicking)return; toTopTicking=true;
+    requestAnimationFrame(updateToTop);
+  }
+  window.addEventListener('scroll',queueToTop,{passive:true});
+  window.addEventListener('resize',queueToTop);
+  if(quoteEl&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      quoteVisible=entries[0].isIntersecting;
+      updateToTop();
+    }).observe(quoteEl);
+  }
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:reducedMotion()?'auto':'smooth'});
+    if(!anyProductOpen()&&location.hash){
+      try{history.pushState(null,'',location.pathname+location.search)}catch(err){}
+    }
+    toTop.blur();
+  });
+  updateToTop();
 })();
 </script>
 </body>
