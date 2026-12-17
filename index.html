@@ -492,6 +492,9 @@ footer a:hover{color:var(--yellow)}
  .cs-ctas .btn{flex:1 1 auto}
 }
 </style>
+<!-- WebLeadBoost Rayno comparison and curated social showcase -->
+<link rel="stylesheet" href="/wlb-rayno-comparison-v2.css">
+<script defer src="/wlb-rayno-showcase-v2.js?v=gallery-6"></script>
 </head>
 <body>
 
@@ -972,6 +975,19 @@ footer a:hover{color:var(--yellow)}
       <a class="btn" href="#quote">✎&nbsp; Get A Quote</a>
     </div>
     <img class="framed" src="__DUP11__" alt="Inside The Tint Place shop in San Bernardino with a white truck being tinted">
+  </div>
+</section>
+
+<!-- WEBLEADBOOST SOCIAL WALL -->
+<section id="social-wall" style="padding:56px 16px;text-align:center;background:#f7f7f7;color:#171717">
+  <div class="wrap">
+    <p style="font-weight:700;color:#a51025;letter-spacing:2px">FOLLOW OUR WORK</p>
+    <h2 class="sec">Real Cars. Real Work. Real Results.</h2>
+    <p>See Ernie's latest installations, Rayno window films and finished vehicles on Instagram.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+      <a class="btn" href="https://www.instagram.com/thetintplace909/" target="_blank" rel="noopener noreferrer">Preview Instagram</a>
+      <a class="btn" href="#quote">Get A Quote</a>
+    </div>
   </div>
 </section>
 
@@ -1781,6 +1797,58 @@ footer a:hover{color:var(--yellow)}
     $('err1').textContent=''; showStep(2,75);
   });
   $('backBtn').addEventListener('click',function(){showStep(1,50)});
+  // Keep a way out at every quote step, without sending the SMS.
+  var quoteCard=$('quote'),quoteForm=$('quoteForm'),quoteOrigin=null;
+  var closeQuote=document.createElement('button'),openQuote=document.createElement('button');
+  closeQuote.type=openQuote.type='button';
+  closeQuote.id='closeQuote'; openQuote.id='reopenQuote';
+  closeQuote.className='btn btn-ghost'; openQuote.className='btn';
+  closeQuote.textContent='Close Quote'; openQuote.textContent='Start a Quote';
+  closeQuote.style.minHeight='44px';
+  openQuote.style.cssText='margin:12px auto;min-height:44px';
+  var progress=$('progBar').parentElement;
+  var firstActions=$('step1').querySelector('.q-actions');
+  firstActions.replaceChild(closeQuote,firstActions.firstElementChild);
+  [2,3].forEach(function(n){
+    var actions=$('step'+n).querySelector('.q-actions');
+    var button=closeQuote.cloneNode(true);
+    button.id='closeQuoteStep'+n;
+    actions.style.flexWrap='wrap';
+    actions.insertBefore(button,actions.firstElementChild);
+    button.addEventListener('click',function(){closeQuote.click()});
+  });
+  quoteCard.insertBefore(openQuote,progress); openQuote.hidden=true;
+  function quoteOpen(isOpen){
+    quoteForm.hidden=progress.hidden=!isOpen;
+    openQuote.hidden=isOpen; openQuote.style.display=isOpen?'none':'block';
+  }
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var trigger=e.target.closest&&e.target.closest('a[href="#quote"], .pack-btn');
+    if(!trigger)return;
+    quoteOrigin={target:trigger,hash:location.hash,y:window.scrollY};
+    quoteOpen(true);
+  },true);
+  openQuote.addEventListener('click',function(){quoteOpen(true);$('qYear').focus()});
+  closeQuote.addEventListener('click',function(){
+    var origin=quoteOrigin; quoteOrigin=null;
+    quoteForm.reset();
+    $('err1').textContent=$('err2').textContent=$('summaryBox').textContent='';
+    $('smsBtn').setAttribute('href','sms:+19094858778');
+    showStep(1,50); quoteOpen(false);
+    if(!origin){openQuote.focus({preventScroll:true});return}
+    if(location.hash==='#quote'&&origin.hash!=='#quote'){
+      history.replaceState(history.state,'',origin.hash||location.pathname+location.search);
+      if(productPages[origin.hash])showProduct(productPages[origin.hash]);
+    }
+    function restoreQuoteOrigin(){
+      if(origin.target.isConnected&&origin.target.getClientRects().length)
+        origin.target.focus({preventScroll:true});
+      instantScrollTo(origin.y);
+    }
+    restoreQuoteOrigin(); requestAnimationFrame(restoreQuoteOrigin);
+    if(productPages[origin.hash])setTimeout(restoreQuoteOrigin,80);
+  });
   document.querySelectorAll('.pack-btn').forEach(function(b){
     b.addEventListener('click',function(){
       $('qPackage').value=b.getAttribute('data-package');
